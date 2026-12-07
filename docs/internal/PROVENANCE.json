@@ -2,6 +2,15 @@
   "dist_version": "0.3.1",
   "source_repo_commit": "c7520bf0ecc1ed9aca8e83433203f985892d1ce7",
   "note": "发行树全新 git 历史；本文件仅为溯源映射。发行版自包含，不依赖研究仓库。",
+  "research_archive": {
+    "repo": "Rethymus/agent-comparability-research",
+    "visibility": "private",
+    "archived_at": "2026-12-07",
+    "head_at_archive": "d527b82f1a6be9a8f8207af03859b9019b2c3712",
+    "head_label": "Round 20: release finalization",
+    "refs_pushed": "master + 14 tags",
+    "detail_doc": "docs/internal/RESEARCH-ARCHIVE.md"
+  },
   "files": [
     {
       "dist": "src/agent_comparability/__init__.py",
