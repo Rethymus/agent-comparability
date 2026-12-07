@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Rethymus/agent-comparability/actions/workflows/ci.yml/badge.svg)](https://github.com/Rethymus/agent-comparability/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white&style=flat-square)](pyproject.toml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white&style=flat-square)](pyproject.toml)
 [![PyPI](https://img.shields.io/pypi/v/agent-comparability?style=flat-square)](https://pypi.org/project/agent-comparability/)
 
 **English** | [简体中文](README.zh-CN.md)
@@ -144,9 +144,11 @@ pip install -e .[suite]                 # + suite basics (pyyaml, jsonschema)
 pip install -e .[suite,inspect,pydantic]  # FULL conformance run — required by run_suite.py
 ```
 
-Requires Python ≥ 3.10. No Docker, no model keys. Note: the core package supports 3.10+;
-the optional `inspect`/`pydantic` extras pull dependencies that require Python ≥ 3.11 —
-on 3.10 pip resolves older versions of them.
+Requires Python ≥ 3.11. No Docker, no model keys. CI runs the full conformance suite and
+test set on both 3.11 (declared floor) and 3.12. The `inspect`/`pydantic` extras are pinned
+to the exact versions this repo is verified against — upstream moved to ≥ 3.11 and ships
+breaking changes inside a minor line, so an unpinned install is not a supported surface
+(`pip install -e .` with no extras stays zero-dependency).
 
 ## 7. Quickstart
 

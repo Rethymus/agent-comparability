@@ -7,7 +7,7 @@ name = "agent-comparability"
 version = "0.5.8"
 description = "Agent evaluation comparability semantics: spec + conformance suite + thin reference implementation"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = {text = "Apache-2.0"}
 dependencies = []
 
@@ -17,10 +17,16 @@ Repository = "https://github.com/Rethymus/agent-comparability"
 Issues = "https://github.com/Rethymus/agent-comparability/issues"
 Changelog = "https://github.com/Rethymus/agent-comparability/blob/main/CHANGELOG.md"
 
+# 可选依赖显式钉版本：CI 与用户拿到同一套已验证栈，避免上游无界漂移把门禁变红
+# （实证：#67 前 inspect-ai 0.3.280 声明 agent-client-protocol>=0.12，而 1.1.0 移除
+# acp.helpers → py3.10 上 ModuleNotFoundError；0.3.295 已不再如此）。升级须由
+# dependabot 提议并附新的验证证据，不得顺手改动。
+# 环境标记：非 3.11+ 环境（例如 --ignore-requires-python 强装）不拉可选依赖，
+# 保证 core 仍可导入、可选路由如实报"未执行"，而不是装出半个坏环境。
 [project.optional-dependencies]
-suite = ["pyyaml", "jsonschema"]
-inspect = ["inspect-ai"]
-pydantic = ["pydantic-evals"]
+suite = ["pyyaml>=6,<7", "jsonschema>=4,<5"]
+inspect = ['inspect-ai==0.3.295; python_version >= "3.11"']
+pydantic = ['pydantic-evals==2.79.0; python_version >= "3.11"']
 
 [tool.setuptools.packages.find]
 where = ["src"]
