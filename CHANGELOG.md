@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- Scheduled triggers removed (owner request, OPEN-ISSUES O13): `ci.yml` no longer carries
+  a `schedule:` block, so the pipeline runs only on `push` to `main` and on
+  `pull_request` — nothing fires on a timer any more (the other workflow,
+  `publish-pypi.yml`, was already `workflow_dispatch`-only). Every gate, job and step is
+  unchanged; only the timer is gone. Trade-off recorded rather than glossed over: the
+  weekly run was the auto-detector for upstream breakage, and that net is now absent. What
+  replaces it is determinism — the optional extras are pinned to the verified stack
+  (entry below), so a green run cannot turn red merely because upstream published a new
+  minor; drift inside a pinned line is impossible, and drift of the pins arrives as a
+  dependabot PR that must re-pass the gates. Honest consequence: an upstream break that
+  only shows up in a future release is discovered when someone merges, not on Monday
+  morning. AGENTS.md §3 CI anchors were re-pointed (the removed block shifted every
+  subsequent line) so the closed check list still cites real lines.
 - Branch-lineage consolidation (owner request, OPEN-ISSUES O12): both repositories now
   carry `main` only. Product repo: remote had no residue (source branches are deleted on
   merge) and local work branches were removed. Research archive: default branch renamed
@@ -9,8 +22,6 @@
   two local `chore/*` branches deleted. The 14 release tags are immutable anchors and stay.
   Records corrected to match: `RESEARCH-ARCHIVE.md`, `PROVENANCE.json.research_archive`,
   `OPEN-ISSUES` O10/O12.
-
-## Unreleased
 
 - Declared Python floor narrowed `>=3.10` → `>=3.11` (owner decision, OPEN-ISSUES O11),
   with the optional extras pinned to the exact verified stack. Why: the floor was no
