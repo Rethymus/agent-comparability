@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- Branch-lineage consolidation (owner request, OPEN-ISSUES O12): both repositories now
+  carry `main` only. Product repo: remote had no residue (source branches are deleted on
+  merge) and local work branches were removed. Research archive: default branch renamed
+  `master` → `main` (name change only — same commit `d527b82`, no history rewrite) and its
+  two local `chore/*` branches deleted. The 14 release tags are immutable anchors and stay.
+  Records corrected to match: `RESEARCH-ARCHIVE.md`, `PROVENANCE.json.research_archive`,
+  `OPEN-ISSUES` O10/O12.
+
+## Unreleased
+
 - Declared Python floor narrowed `>=3.10` → `>=3.11` (owner decision, OPEN-ISSUES O11),
   with the optional extras pinned to the exact verified stack. Why: the floor was no
   longer real. The last `inspect-ai` that installs on 3.10 (`0.3.280`) declares
