@@ -1,5 +1,34 @@
 # Changelog
 
+## Unreleased
+
+- Declared Python floor narrowed `>=3.10` → `>=3.11` (owner decision, OPEN-ISSUES O11),
+  with the optional extras pinned to the exact verified stack. Why: the floor was no
+  longer real. The last `inspect-ai` that installs on 3.10 (`0.3.280`) declares
+  `agent-client-protocol>=0.12.0`, while `agent-client-protocol` 1.1.0 removed the
+  `acp.helpers` submodule → `ModuleNotFoundError: No module named 'acp.helpers'`
+  (empirical: scheduled CI runs 2026-11-23 / 11-30 / 12-07, job `compat-py310`).
+  `inspect-ai` itself moved to `>=3.11`, so the 3.10 branch was already outside every
+  upstream support surface — the old job was measuring a stack nobody ships.
+  Changes, packaging + CI only (SPEC cmp/0.4.0, the 26 frozen pairs, CDR schema and
+  `src/` untouched; `dependencies = []` unchanged):
+  (1) `requires-python = ">=3.11"`; `[project.optional-dependencies]` now pins the
+  verified stack — `inspect-ai==0.3.295`, `pydantic-evals==2.79.0`, `pyyaml>=6,<7`,
+  `jsonschema>=4,<5` — and gates the two upstream-dependent extras behind
+  `python_version >= "3.11"` markers, so a forced install on an older interpreter
+  gets the stdlib-only core (optional routes then honestly report "not executed"
+  instead of half-installing a broken environment). Rationale for exact pins: upstream
+  ships breaking changes inside a minor line, and an unpinned install makes the
+  gate's redness a dependency-resolution artifact rather than a defect signal;
+  bumps are dependabot's job and require fresh evidence. (2) `compat-py310` →
+  `compat-py311`: same strength as the required job (full extras, `run_suite.py`,
+  full pytest) so the declared floor is empirically covered instead of promised.
+  (3) README EN/ZH §6 rewritten: 3.11+ badge, floor/CI coverage stated explicitly,
+  and the old "on 3.10 pip resolves older versions" note removed because it described
+  a compatibility path this repo does not support. Recorded as O11 in
+  `docs/internal/OPEN-ISSUES.md` with the failure evidence and the rejected
+  alternatives (`continue-on-error`, keeping the permanent red).
+
 ## v0.5.8 (2026-10-30)
 
 - Frozen-corpus content address (`case_set_digest`) + repo↔packaged twin

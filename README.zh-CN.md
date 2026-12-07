@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/Rethymus/agent-comparability/actions/workflows/ci.yml/badge.svg)](https://github.com/Rethymus/agent-comparability/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?style=flat-square)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB?logo=python&logoColor=white&style=flat-square)](pyproject.toml)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white&style=flat-square)](pyproject.toml)
 [![PyPI](https://img.shields.io/pypi/v/agent-comparability?style=flat-square)](https://pypi.org/project/agent-comparability/)
 
 [English](README.md) | **简体中文**
@@ -133,8 +133,10 @@ pip install -e .[suite]                 # + 套件基础（pyyaml、jsonschema�
 pip install -e .[suite,inspect,pydantic]  # 完整 Conformance 运行——run_suite.py 必需
 ```
 
-要求 Python ≥ 3.10。无需 Docker、无需模型密钥。注意：核心包支持 3.10+；可选的
-`inspect`/`pydantic` 扩展引入的依赖要求 Python ≥ 3.11——在 3.10 上 pip 会解析为其旧版本。
+要求 Python ≥ 3.11。无需 Docker、无需模型密钥。CI 在 3.11（声明下限）与 3.12 上跑完整
+Conformance 套件与全量测试。`inspect`/`pydantic` 可选依赖钉在已验证的确切版本上——上游已
+要求 ≥ 3.11 且会在 minor 线内做破坏性改动，未钉版本的安装不属支持面（`pip install -e .`
+不带 extras 时仍为零依赖）。
 
 ## 7. 快速开始
 

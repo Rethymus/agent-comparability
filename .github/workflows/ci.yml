@@ -52,22 +52,25 @@ jobs:
               assert not missing, f"{art} missing {missing}"
           print("package content gate OK")
           PY
-  # 非必需兼容性 job：实证 requires-python>=3.10 声明（README §Installation 双语脚注）。
-  # 上游 inspect-ai/pydantic-evals 已要求 >=3.11——3.10 上 pip 会解析旧版本；
-  # 旧版本是否与本仓适配器兼容，正是本 job 要实证的问题（红=实证失败，如实暴露，不隐藏）。
-  compat-py310:
+  # 兼容性 job：实证 requires-python>=3.11 的声明下限（主 job 跑 3.12，本 job 跑 3.11）。
+  # 与主 job 同等强度：完整 extras + run_suite + 全量测试，因此声明下限不是纸面承诺。
+  # 历史：原 compat-py310 因上游漂移长期为红（inspect-ai 0.3.280 声明
+  # agent-client-protocol>=0.12，而该包 1.1.0 移除 acp.helpers → ModuleNotFoundError），
+  # 而 3.10 已不在任何上游支持面内；处置=收窄声明下限到 3.11（OPEN-ISSUES O11）+
+  # 可选依赖钉版本（pyproject）。二者共同使本 job 可复现，不再依赖未钉的上游解析结果。
+  compat-py311:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout (pinned)
         uses: actions/checkout@8f4b7f84864484a7bf31766abe9204da3cbe65b3d
-      - name: Setup Python 3.10 (pinned)
+      - name: Setup Python 3.11 (pinned)
         uses: actions/setup-python@0b93645e9fea7318ecaed2b359559ac225c90a2b
         with:
-          python-version: "3.10"
+          python-version: "3.11"
       - name: Install
         run: pip install -e .[suite,inspect,pydantic] pytest -q
-      - name: Conformance suite on 3.10
+      - name: Conformance suite on 3.11
         run: python conformance/run_suite.py
-      - name: Tests on 3.10
+      - name: Tests on 3.11
         run: python -m pytest tests/ -q
 

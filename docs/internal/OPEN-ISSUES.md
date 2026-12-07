@@ -15,7 +15,7 @@
 | O8 | PyPI 发布 / 仓库公开 | **DONE** | 0.5.2 已上线（Trusted Publishing），仓库公开，README PyPI 主入口 + 徽章 |
 | O9 | **披露：v0.4.0 远程 tag 删除事件** | **DISCLOSED-DEVIATION（永久留痕）** | 详情见历史版本（v0.4.1 时代表）；此后所有远程引用变更均先取明示授权，该纪律持续有效 |
 | O10 | 研究证据链归档（原为单副本、无远程） | **FIXED（2026-12-07，所有者授权）** | 研究仓推送至私有 `Rethymus/agent-comparability-research`（master + 14 tags，HEAD `d527b82`）；推送前全历史凭据扫描 0 命中；登记于 `PROVENANCE.json.research_archive`、说明见 `RESEARCH-ARCHIVE.md` |
-| O11 | `compat-py310` 连续失败（11-23/11-30/12-07） | **OPEN — 待所有者选处置方向** | 非本仓缺陷：py3.10 可装的最后一个 `inspect-ai 0.3.280` 依赖 `agent-client-protocol>=0.12.0`，而该包 1.1.0 已移除 `acp.helpers` 子模块 → `ModuleNotFoundError`；必需作业 `conformance` 不受影响（3.12 解析到新版本）。选项：① extras 加环境标记、3.10 不装 inspect 相关测试改跳过；② 收窄 `requires-python>=3.11`（README 双语 + CI job 一并改）；③ 保留红并记录预期（不得 `continue-on-error` 冒充通过） |
+| O11 | `compat-py310` 连续失败（11-23/11-30/12-07） | **RESOLVED（2026-12-07，所有者裁①②并行）** | 根因非本仓缺陷：py3.10 可装的最后一个 `inspect-ai 0.3.280` 声明 `agent-client-protocol>=0.12.0`，该包 1.1.0 移除 `acp.helpers` → `ModuleNotFoundError`；3.11+ 解析到 `0.3.295` 不受影响。处置：**②** 声明下限收窄至 `>=3.11`（README 双语 §6 + 徽章 + pyproject）；**①** 可选依赖钉已验证版本（`inspect-ai==0.3.295`、`pydantic-evals==2.79.0`、`pyyaml>=6,<7`、`jsonschema>=4,<5`）并加 `python_version>="3.11"` 标记，使非 3.11 环境强装时只得到零依赖 core（可选路由如实报"未执行"，不产生半个坏环境）。`compat-py310` 改为 `compat-py311`，与必需 job 同强度（完整 extras + run_suite + 全量 pytest），使声明下限可实证。未采用：`continue-on-error`（把红伪装成绿）、保留长期红（告警语义贬值）。 |
 
 
 ## 当前真实待决项（2026-10-27）
@@ -31,4 +31,4 @@
 | 真实第三方 harness 数据试点 | 暂停 | 触发条件：合法许可数据 |
 | 外部展示（HN/Reddit/X 等） | 未启动 | **属所有者动作**（草稿可代拟） |
 
-**结论分级**：无 BLOCKED 项；一项待所有者裁决（O11 py3.10 处置）；其余暂停项均有明确触发条件。2026-12-07 起 #27 已裁决关闭，不再挂"待确认"。
+**结论分级**：无 BLOCKED 项；无待所有者裁决项（O11 已于 2026-12-07 处置）；其余暂停项均有明确触发条件。#27 已裁决关闭，不再挂"待确认"。
