@@ -14,7 +14,8 @@
 | O7 | Node20 弃用警告 / actions pin 演进 | **TRACKED** | dependabot（github-actions ecosystem）在位，被动跟进 |
 | O8 | PyPI 发布 / 仓库公开 | **DONE** | 0.5.2 已上线（Trusted Publishing），仓库公开，README PyPI 主入口 + 徽章 |
 | O9 | **披露：v0.4.0 远程 tag 删除事件** | **DISCLOSED-DEVIATION（永久留痕）** | 详情见历史版本（v0.4.1 时代表）；此后所有远程引用变更均先取明示授权，该纪律持续有效 |
-| O10 | 研究证据链归档（原为单副本、无远程） | **FIXED（2026-12-07，所有者授权）** | 研究仓推送至私有 `Rethymus/agent-comparability-research`（master + 14 tags，HEAD `d527b82`）；推送前全历史凭据扫描 0 命中；登记于 `PROVENANCE.json.research_archive`、说明见 `RESEARCH-ARCHIVE.md` |
+| O10 | 研究证据链归档（原为单副本、无远程） | **FIXED（2026-12-07，所有者授权）** | 研究仓推送至私有 `Rethymus/agent-comparability-research`（`main` + 14 tags，HEAD `d527b82`；推送后当日 `master`→`main` 更名，仅分支名、未重写历史）；推送前全历史凭据扫描 0 命中；登记于 `PROVENANCE.json.research_archive`、说明见 `RESEARCH-ARCHIVE.md` |
+| O12 | 分支谱系清理（本地/远程残留） | **FIXED（2026-12-07，所有者要求）** | 两仓均仅存 `main`：产品仓远程仅 `main`（合并后即删源分支，无残留），本地 `docs/research-archive`、`fix/ci-green-floor-311` 已删并 prune；研究仓远程 `master`→`main`，本地 `chore/audit-drift-fixes`、`chore/changelog-date-fix` 已删。tag（14 个）为不可变发布锚，按纪律保留 |
 | O11 | `compat-py310` 连续失败（11-23/11-30/12-07） | **RESOLVED（2026-12-07，所有者裁①②并行）** | 根因非本仓缺陷：py3.10 可装的最后一个 `inspect-ai 0.3.280` 声明 `agent-client-protocol>=0.12.0`，该包 1.1.0 移除 `acp.helpers` → `ModuleNotFoundError`；3.11+ 解析到 `0.3.295` 不受影响。处置：**②** 声明下限收窄至 `>=3.11`（README 双语 §6 + 徽章 + pyproject）；**①** 可选依赖钉已验证版本（`inspect-ai==0.3.295`、`pydantic-evals==2.79.0`、`pyyaml>=6,<7`、`jsonschema>=4,<5`）并加 `python_version>="3.11"` 标记，使非 3.11 环境强装时只得到零依赖 core（可选路由如实报"未执行"，不产生半个坏环境）。`compat-py310` 改为 `compat-py311`，与必需 job 同强度（完整 extras + run_suite + 全量 pytest），使声明下限可实证。未采用：`continue-on-error`（把红伪装成绿）、保留长期红（告警语义贬值）。 |
 
 

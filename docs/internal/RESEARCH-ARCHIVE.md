@@ -11,7 +11,7 @@
 | 仓库 | `Rethymus/agent-comparability-research`（**私有**，所有者控制访问） |
 | 内容 | Rounds 1–20 全量历史（25 commits，14 个 tag） |
 | 归档时点 HEAD | `d527b82`（Round 20: release finalization） |
-| 归档动作 | 2026-12-07，`master` + 全 tag 推送；推送前全历史凭据扫描 0 命中 |
+| 归档动作 | 2026-12-07，`main` + 全 tag 推送（当日 `master` 更名为 `main`，仅分支名变更、无重写）；推送前全历史凭据扫描 0 命中 |
 
 私有是刻意的：证据链含未发表文献核对状态、被推翻的工作假设、以及带第三方许可限制的
 数据索引（如 CC BY-NC 任务的派生索引）。公开可见性与"可被引用的结论"分开管理。
@@ -32,7 +32,7 @@
 ## 溯源映射
 
 - 本仓 `docs/internal/PROVENANCE.json` 的 `source_repo_commit` = `c7520bf`（Round 19
-  发行候选，v0.3.1）。归档仓 `master` 顶端为 `d527b82`（Round 20 定稿），二者之间仅
+  发行候选，v0.3.1）。归档仓 `main` 顶端为 `d527b82`（Round 20 定稿），二者之间仅
   差"发行定稿"提交，发行面文件内容一致。
 - 本仓的 git 历史是**全新谱系**（自 v0.3.1 发行树起算），与研究仓无共同祖先；
   跨仓追溯只能靠 `PROVENANCE.json` + 本文件，不能靠 `git log`。
