@@ -3,9 +3,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    # 每周一 03:03 UTC：上游依赖破坏（如 inspect-ai API 变更）可被周检自动发现，无需有人推送
-    - cron: "3 3 * * 1"
 permissions:
   contents: read
 jobs:

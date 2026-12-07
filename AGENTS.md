@@ -48,14 +48,14 @@ and report it as the full check.
 
 | Check | Command | CI anchor |
 |---|---|---|
-| Self-containment terminal scan | `python conformance/terminal_scan.py` | ci.yml:23-24 |
-| Bilingual docs & links | `python conformance/check_docs.py` | ci.yml:25-26 |
-| Conformance suite (three separated metrics) | `python conformance/run_suite.py` | ci.yml:27-28 |
-| Tests (smoke + properties + gate regressions N1–N9) | `python -m pytest tests/ -q` | ci.yml:33-34 |
-| Release version consistency | `python conformance/release_gate.py` | ci.yml:35-36 |
+| Self-containment terminal scan | `python conformance/terminal_scan.py` | ci.yml:20-21 |
+| Bilingual docs & links | `python conformance/check_docs.py` | ci.yml:22-23 |
+| Conformance suite (three separated metrics) | `python conformance/run_suite.py` | ci.yml:24-25 |
+| Tests (smoke + properties + gate regressions N1–N9) | `python -m pytest tests/ -q` | ci.yml:30-31 |
+| Release version consistency | `python conformance/release_gate.py` | ci.yml:32-33 |
 
 CI additionally runs the two adapters, build + twine, and a package-content
-gate (ci.yml:29-54) — those belong to the closed set for the same reason: they
+gate (ci.yml:26-51) — those belong to the closed set for the same reason: they
 are documented there. Describing a verification that is not on this list as if
 it were one is fabrication, not diligence.
 
